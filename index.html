@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad AlJazayerly, software engineer</title>
+<meta name="description" content="Software engineer building products end to end: the apps people use, and the backend and AI systems behind them. In English and Arabic.">
+<meta name="theme-color" content="#1B1D21">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Muhammad AlJazayerly, software engineer">
+<meta property="og:description" content="Software engineer building products end to end: the apps people use, and the backend and AI systems behind them.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad AlJazayerly","alternateName":"محمد الجزايرلي","jobTitle":"Software Engineer","knowsAbout":["Software engineering","Mobile apps","Backend services","Artificial intelligence"],"sameAs":["https://www.linkedin.com/in/muhammad-aljazayerly"]}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var l = null, t = null;
+    try { l = localStorage.getItem('lang'); t = localStorage.getItem('theme'); } catch (e) {}
+    var q = (location.search.match(/[?&]lang=(en|ar)\b/) || [])[1];
+    if (q) l = q;
+    if (l !== 'en' && l !== 'ar') l = (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    // Dark is the default; light only when the visitor chose it.
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap">
+<style>
+  :root {
+    /* Light theme */
+    --bg: #FFFFFF;
+    --text: #2B2D31;
+    --line: #E7E5E0;
+    --surface: #F4F3F0;
+    --accent: #1F6F8B;
+    --accent-solid: #1F6F8B;
+    --accent-solid-hover: #175A71;
+    --olive: #6B7F3A;
+    --muted: #5E6066;
+    --faint: #7C7F86;
+    --rule: #B9B6AE;
+    --header-bg: rgba(255, 255, 255, .92);
+    --contact-bg: #1F6F8B;
+    --contact-btn-hover: #F4F3F0;
+    color-scheme: light;
+    --wrap: 72rem;
+    --pad: clamp(20px, 5vw, 48px);
+    --gap: clamp(24px, 4vw, 64px);
+    --ease: cubic-bezier(.65, 0, .25, 1);
+    --ease-out: cubic-bezier(.2, .7, .1, 1);
+  }
+  /* Dark theme (the default): basalt ground, stone text, Barada blue lifted for contrast. */
+  html[data-theme="dark"] {
+    --bg: #1B1D21;
+    --text: #ECEAE5;
+    --line: #2F3237;
+    --surface: #272A30;
+    --accent: #6BB6D0;
+    --accent-solid: #1F6F8B;
+    --accent-solid-hover: #2A84A3;
+    --olive: #A3B86A;
+    --muted: #A9A7A1;
+    --faint: #8A8984;
+    --rule: #50535A;
+    --header-bg: rgba(27, 29, 33, .88);
+    --contact-bg: #185A71;
+    --contact-btn-hover: #DCEBF1;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 360;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="ar"] body { font-size: 1.1875rem; line-height: 1.85; }
+
+  /* One page, two languages: only the current one is rendered. */
+  html[lang="en"] .ar, html[lang="ar"] .en { display: none !important; }
+
+  a { color: inherit; }
+  h1, h2, h3 { font-weight: 500; }
+  html[lang="ar"] h2, html[lang="ar"] h3 { letter-spacing: 0; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+
+  .skip {
+    position: absolute; inset-inline-start: 12px; top: -100px; z-index: 20;
+    background: var(--text); color: var(--bg); padding: .6rem 1rem; border-radius: 8px; text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Header */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(1.2) blur(10px);
+    backdrop-filter: saturate(1.2) blur(10px);
+    border-block-end: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  .top.scrolled { border-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); min-height: 4.25rem; }
+  .brand { font-weight: 500; text-decoration: none; white-space: nowrap; font-size: 1rem; }
+  .nav { display: flex; gap: clamp(14px, 2.4vw, 32px); margin-inline-start: auto; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding-block: .25rem; transition: color .2s; }
+  .nav a:hover { color: var(--text); }
+
+  .lang {
+    direction: ltr; position: relative; flex: none;
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+  }
+  .lang button {
+    position: relative; z-index: 1; appearance: none; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: .875rem; font-weight: 450; line-height: 1.4;
+    min-width: 3.5rem; padding: .35rem .8rem; border-radius: 999px;
+    color: var(--muted); transition: color .35s;
+  }
+  .lang button:hover { color: var(--text); }
+  .lang button[aria-pressed="true"] { color: var(--bg); cursor: default; }
+  .lang .pill {
+    position: absolute; inset-block: 3px; left: 3px; width: calc(50% - 3px);
+    border-radius: 999px; background: var(--text);
+    transition: transform .4s var(--ease);
+  }
+  html[lang="ar"] .lang .pill { transform: translateX(100%); }
+
+  .tools { display: flex; align-items: center; gap: 10px; flex: none; }
+  .theme {
+    appearance: none; background: none; cursor: pointer; flex: none;
+    width: 2.45rem; height: 2.45rem; border-radius: 50%;
+    border: 1px solid var(--line); color: var(--muted);
+    display: grid; place-items: center;
+    transition: color .25s, border-color .25s;
+  }
+  .theme:hover { color: var(--text); border-color: var(--rule); }
+  .theme svg {
+    grid-area: 1 / 1; width: 1.15rem; height: 1.15rem;
+    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform .5s var(--ease), opacity .3s;
+  }
+  /* The icon shows what a click switches to: the sun in dark mode, the moon in light mode. */
+  html[data-theme="dark"] .i-moon, html[data-theme="light"] .i-sun { opacity: 0; transform: rotate(-90deg) scale(.6); }
+
+  @media (max-width: 800px) {
+    .top { transition: border-color .3s, transform .35s var(--ease); }
+    .top.away { transform: translateY(-100%); }
+    .top .wrap { flex-wrap: wrap; column-gap: 10px; row-gap: 0; padding-block: .45rem .2rem; min-height: 0; }
+    .brand { font-size: .9rem; }
+    .tools { margin-inline-start: auto; gap: 6px; }
+    .theme { width: 2.2rem; height: 2.2rem; }
+    .lang button { min-width: 2.4rem; padding: .28rem .5rem; }
+    .nav { order: 3; width: 100%; margin-inline-start: 0; justify-content: space-between; padding-block: .2rem 0; }
+  }
+  @media (max-width: 800px) and (prefers-reduced-motion: reduce) { .top { transition: none; } }
+
+  /* Hero */
+  .hero { padding-block: clamp(48px, 12vh, 140px) clamp(8px, 2vh, 24px); }
+  .hero-inner { display: grid; grid-template-columns: 3px minmax(0, 1fr); column-gap: clamp(18px, 3vw, 44px); }
+  .edge { grid-row: 1; grid-column: 1; background: var(--accent); border-radius: 3px; transform-origin: top; }
+  .names {
+    grid-row: 1; grid-column: 2; margin: 0;
+    display: flex; flex-direction: column; align-items: start; gap: .1em;
+    font-weight: inherit;
+  }
+  .name { display: block; width: fit-content; max-width: 100%; padding-block: .06em; }
+  .name-lat { letter-spacing: -.02em; line-height: 1.04; }
+  .name-ar { letter-spacing: 0; line-height: 1.32; }
+  html[lang="en"] .name-lat, html[lang="ar"] .name-ar {
+    order: 1; font-size: clamp(2.6rem, 7.4vw, 5.6rem); font-weight: 600; color: var(--text);
+  }
+  html[lang="en"] .name-ar, html[lang="ar"] .name-lat {
+    order: 2; font-size: clamp(1.6rem, 3.8vw, 3.1rem); font-weight: 300; color: var(--faint);
+  }
+  .hero-copy {
+    grid-row: 2; grid-column: 2; margin-block-start: clamp(28px, 5vh, 52px);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 28px;
+  }
+  .lead { margin: 0; max-width: 34rem; font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.55; }
+  html[lang="ar"] .lead { font-size: clamp(1.2rem, 1.75vw, 1.4rem); line-height: 1.8; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 2.9rem; padding: .6rem 1.3rem; border-radius: 999px;
+    border: 1px solid transparent; text-decoration: none;
+    font-size: .975rem; font-weight: 450; line-height: 1.3;
+    transition: background-color .25s, color .25s, border-color .25s;
+  }
+  .btn-solid { background: var(--accent-solid); color: #fff; }
+  .btn-solid:hover { background: var(--accent-solid-hover); }
+  .btn-line { border-color: var(--rule); color: var(--text); }
+  .btn-line:hover { border-color: var(--text); }
+
+  /* The one orchestrated load moment: each name writes itself in from its own reading direction. */
+  @media (prefers-reduced-motion: no-preference) {
+    .edge { animation: edge .7s var(--ease-out) both; }
+    html[lang="en"] .name-lat { animation: nudge-l .9s var(--ease-out) both; }
+    html[lang="en"] .name-ar { animation: from-right 1s var(--ease-out) .2s both; }
+    html[lang="ar"] .name-ar { animation: nudge-r .9s var(--ease-out) both; }
+    html[lang="ar"] .name-lat { animation: from-left 1s var(--ease-out) .2s both; }
+    .hero-copy { animation: fade .4s ease .3s both; }
+  }
+  html.loaded .edge, html.loaded .name, html.loaded .hero-copy { animation: none !important; }
+  @keyframes edge { from { transform: scaleY(0); } }
+  @keyframes nudge-l { from { transform: translateX(-.3em); } }
+  @keyframes nudge-r { from { transform: translateX(.3em); } }
+  @keyframes from-left {
+    from { clip-path: inset(0 100% 0 0); transform: translateX(-.4em); }
+    to { clip-path: inset(0 0 0 0); transform: none; }
+  }
+  @keyframes from-right {
+    from { clip-path: inset(0 0 0 100%); transform: translateX(.4em); }
+    to { clip-path: inset(0 0 0 0); transform: none; }
+  }
+  @keyframes fade { from { opacity: 0; } }
+
+  /* Sections */
+  .section { padding-block: clamp(64px, 10vw, 128px); }
+  .section + .section { padding-block-start: 0; }
+  .head {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 14px var(--gap); align-items: end; margin-block-end: clamp(32px, 5vw, 56px);
+  }
+  .head h2 { margin: 0; width: fit-content; font-size: clamp(1.75rem, 3.2vw, 2.6rem); line-height: 1.15; letter-spacing: -.01em; }
+  html[lang="ar"] .head h2 { line-height: 1.4; }
+  .head p { margin: 0; width: fit-content; max-width: 36rem; color: var(--muted); }
+
+  .kind, .tech, .when { margin: .35rem 0 0; font-size: .9rem; color: var(--muted); }
+  html[lang="ar"] .kind, html[lang="ar"] .tech, html[lang="ar"] .when { font-size: 1rem; }
+
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+  .links a {
+    font-weight: 450; text-decoration: underline; text-decoration-color: var(--rule);
+    text-decoration-thickness: 1.5px; text-underline-offset: .28em; padding-block: .35rem;
+    transition: color .2s, text-decoration-color .2s;
+  }
+  .links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .status { margin: .9rem 0 0; font-size: .9rem; color: var(--muted); }
+
+  /* Featured project: a wider surface that bleeds past the list. */
+  .featured {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px var(--gap);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    margin-inline: calc(-1 * clamp(0px, 2.5vw, 36px));
+    padding: clamp(24px, 4vw, 52px) clamp(20px, 2.5vw + 4px, 36px);
+    margin-block-end: clamp(16px, 3vw, 28px);
+  }
+  .featured h3 { margin: 0; width: fit-content; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; letter-spacing: -.01em; }
+  html[lang="ar"] .featured h3 { line-height: 1.45; }
+  .featured .desc { margin: 0; max-width: 40rem; }
+  .points { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 2rem; }
+  .points li { position: relative; padding-inline-start: 1.1rem; font-size: .975rem; }
+  .points li::before {
+    content: ""; position: absolute; inset-inline-start: 0; top: .68em;
+    width: .42rem; height: .42rem; border-radius: 50%; background: var(--olive);
+  }
+
+  /* App icons beside each project name; a quiet glyph where the listing is gone. */
+  .who { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-content: start; }
+  .who > * { grid-column: 2; }
+  .who > .app-icon { grid-column: 1; grid-row: 1 / span 2; }
+  .who > .shots { grid-column: 1 / -1; }
+  .app-icon {
+    width: 52px; height: 52px; border-radius: 12px; display: block;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .app-icon.ph { display: grid; place-items: center; background: var(--surface); color: var(--faint); }
+  .app-icon.ph svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .featured .app-icon { width: 60px; height: 60px; border-radius: 14px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-block-start: clamp(24px, 3vw, 36px); max-width: 26rem; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); background: var(--bg); }
+
+  .list { list-style: none; margin: 0; padding: 0; }
+  .row {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px var(--gap);
+    padding-block: clamp(22px, 3vw, 32px);
+    border-block-end: 1px solid var(--line);
+  }
+  .row h3 { margin: 0; width: fit-content; font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.25; transition: color .25s; }
+  html[lang="ar"] .row h3 { line-height: 1.5; }
+  .row .desc { margin: 0; max-width: 40rem; }
+  .row::before {
+    content: ""; position: absolute; inset-inline-start: calc(-1 * clamp(10px, 1.6vw, 22px));
+    inset-block: clamp(22px, 3vw, 32px); width: 2px; border-radius: 2px; background: var(--accent);
+    transform: scaleY(0); transform-origin: top; transition: transform .35s var(--ease);
+  }
+  .row:focus-within::before { transform: scaleY(1); }
+  .row:focus-within h3 { color: var(--accent); }
+
+  .more { margin: clamp(28px, 4vw, 48px) 0 0; max-width: 40rem; color: var(--muted); font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.55; }
+  html[lang="ar"] .more { font-size: clamp(1.2rem, 1.75vw, 1.4rem); line-height: 1.8; }
+  .more a {
+    color: var(--text); font-weight: 450; text-decoration: underline; text-decoration-color: var(--rule);
+    text-decoration-thickness: 1.5px; text-underline-offset: .28em; transition: color .2s, text-decoration-color .2s;
+  }
+  .more a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  /* Experience */
+  .when { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
+  /* Length of each role, as on LinkedIn: set apart from the dates by a short rule. */
+  .dur { display: inline-flex; align-items: center; gap: .5rem; color: var(--text); }
+  .dur::before { content: ""; width: 1px; height: .9em; background: var(--rule); }
+  .now { width: .5rem; height: .5rem; border-radius: 50%; background: var(--olive); flex: none; }
+  .bul { list-style: none; margin: 0; padding: 0; }
+  .bul li { position: relative; padding-inline-start: 1.2rem; margin-block-end: .6rem; max-width: 42rem; }
+  .bul li:last-child { margin-block-end: 0; }
+  .bul li::before { content: ""; position: absolute; inset-inline-start: 0; top: .8em; width: .55rem; height: 1.5px; background: var(--rule); }
+  html[lang="ar"] .bul li::before { top: .95em; }
+  .earlier { margin-block-start: 1.4rem; padding-block-start: 1.2rem; border-block-start: 1px dashed var(--line); }
+  .earlier h4 { margin: 0 0 .6rem; font-size: 1rem; font-weight: 500; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 48px); }
+  .skills h3 { margin: 0 0 .7rem; font-size: 1rem; color: var(--accent); }
+  .skills ul { list-style: none; margin: 0; padding: 0; color: var(--muted); }
+  .skills li { padding-block: .2rem; }
+  .creds {
+    display: grid; gap: 14px;
+    margin-block-start: clamp(40px, 6vw, 64px); padding-block-start: clamp(24px, 3vw, 32px);
+    border-block-start: 1px solid var(--line);
+  }
+  .cred h3 { margin: 0; font-size: 1.1rem; }
+  .cred p { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; }
+  .cert { margin: 0; color: var(--muted); font-size: .9rem; }
+  .nowrap { white-space: nowrap; }
+
+  /* Contact */
+  .contact { background: var(--contact-bg); color: #fff; padding-block: clamp(72px, 11vw, 136px); }
+  .contact h2 { margin: 0; width: fit-content; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.1; letter-spacing: -.015em; }
+  html[lang="ar"] .contact h2 { line-height: 1.4; }
+  .contact p { margin: 1rem 0 2rem; width: fit-content; max-width: 34rem; color: rgba(255, 255, 255, .86); }
+  .contact .btn-solid { background: #fff; color: var(--contact-bg); }
+  .contact .btn-solid:hover { background: var(--contact-btn-hover); }
+  .contact .btn-line { border-color: rgba(255, 255, 255, .75); color: #fff; }
+  .contact .btn-line:hover { border-color: #fff; }
+  .contact :focus-visible { outline-color: #fff; }
+
+  .foot .wrap {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+    padding-block: 28px; font-size: .9rem; color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .head, .row, .featured { grid-template-columns: minmax(0, 1fr); }
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .points { grid-template-columns: minmax(0, 1fr); }
+    .featured { margin-inline: 0; }
+  }
+
+  /* The language flip: every visible block glides to its mirrored position.
+     The old text fades out quickly before anything moves, blocks travel empty, and the new text
+     fades in over the last stretch, so no two texts are ever readable on top of each other.
+     A short top-to-bottom stagger (set per block by the script) keeps them from all crossing at once. */
+  ::view-transition-group(*) { animation-duration: .4s; animation-timing-function: var(--ease); animation-fill-mode: both; }
+  ::view-transition-old(*) { animation: vt-out .1s linear both; }
+  ::view-transition-new(*) { animation: vt-in .18s cubic-bezier(0, 0, .2, 1) .22s both; }
+  /* The language switch itself: show only the live new state, so its pill slides instead of crossfading. */
+  ::view-transition-old(vt-lang) { animation: none; opacity: 0; }
+  ::view-transition-new(vt-lang) { animation: none; }
+  ::view-transition-old(root) { animation: vt-out .25s linear both; }
+  ::view-transition-new(root) { animation: vt-in .25s linear both; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
+
+  /* The theme switch: the new theme spreads out in a circle from the button. */
+  html.theme-vt::view-transition-old(root) { animation: none; }
+  html.theme-vt::view-transition-new(root) { animation: reveal .65s var(--ease) both; }
+  @keyframes reveal {
+    from { clip-path: circle(0 at var(--tx) var(--ty)); }
+    to { clip-path: circle(var(--tr) at var(--tx) var(--ty)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+<span id="nt-en" hidden>Opens in a new tab</span>
+<span id="nt-ar" hidden>يُفتح في علامة تبويب جديدة</span>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><span class="en">Muhammad AlJazayerly</span><span class="ar">محمد الجزايرلي</span></a>
+    <nav class="nav" data-label-en="Sections" data-label-ar="أقسام الصفحة">
+      <a href="#work"><span class="en">Work</span><span class="ar">الأعمال</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرة</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="theme" aria-label="Switch to light mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <div class="lang" role="group" data-label-en="Language" data-label-ar="اللغة">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="ar" lang="ar" aria-pressed="false">عربي</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-anchor>
+    <div class="wrap hero-inner">
+      <span class="edge" aria-hidden="true"></span>
+      <h1 class="names">
+        <span class="name name-lat" lang="en" dir="ltr">Muhammad AlJazayerly</span>
+        <span class="name name-ar" lang="ar" dir="rtl">محمد الجزايرلي</span>
+      </h1>
+      <div class="hero-copy">
+        <p class="lead">
+          <span class="en">Software engineer building products end to end: the apps people use every day, and the backend and AI systems behind them.</span>
+          <span class="ar">مهندس برمجيات أبني المنتجات من أولها إلى آخرها: التطبيقات التي يستخدمها الناس يوميًا، والأنظمة الخلفية وحلول الذكاء الاصطناعي التي تشغّلها.</span>
+        </p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#work"><span class="en">See my work</span><span class="ar">شاهد أعمالي</span></a>
+          <a class="btn btn-line" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معي</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="head" data-anchor>
+        <h2><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></h2>
+        <p>
+          <span class="en">Products I've built and shipped, from AI-powered event apps to marketplaces, e-learning and business tools.</span>
+          <span class="ar">منتجات بنيتُها وأطلقتُها، من تطبيقات الفعاليات المدعومة بالذكاء الاصطناعي إلى منصات العروض والتعليم الإلكتروني وأدوات الأعمال.</span>
+        </p>
+      </div>
+
+      <article class="featured" data-anchor>
+        <div class="who">
+          <img class="app-icon" src="assets/icons/adibf.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+          <h3><span class="en">Abu Dhabi International Book Fair</span><span class="ar">معرض أبوظبي الدولي للكتاب</span></h3>
+          <p class="kind"><span class="en">Lenador Systems, for DCT Abu Dhabi</span><span class="ar">مع Lenador Systems لصالح دائرة الثقافة والسياحة في أبوظبي</span></p>
+          <div class="shots">
+            <img src="assets/icons/adibf-shot-1.jpg" width="420" height="909" loading="lazy" decoding="async" alt="Home screen with the visitor's generated avatar" data-alt-en="Home screen with the visitor's generated avatar" data-alt-ar="الشاشة الرئيسية مع الصورة الرمزية المولَّدة للزائر">
+            <img src="assets/icons/adibf-shot-2.jpg" width="420" height="909" loading="lazy" decoding="async" alt="Linking an avatar created at the fair's kiosk" data-alt-en="Linking an avatar created at the fair's kiosk" data-alt-ar="ربط الصورة الرمزية التي أُنشئت في كشك المعرض">
+            <img src="assets/icons/adibf-shot-3.jpg" width="420" height="909" loading="lazy" decoding="async" alt="Personality test that shapes the book recommendations" data-alt-en="Personality test that shapes the book recommendations" data-alt-ar="اختبار الشخصية الذي تُبنى عليه توصيات الكتب">
+          </div>
+        </div>
+        <div>
+          <p class="desc">
+            <span class="en">The official visitor app for one of the region's largest book fairs. I made it work offline-first and built its AI layer: a book-data agent and persona-based recommendations.</span>
+            <span class="ar">التطبيق الرسمي لزوّار أحد أكبر معارض الكتاب في المنطقة. جعلتُه يعمل دون اتصال أولًا، وبنيتُ طبقة الذكاء الاصطناعي فيه: وكيلًا لبيانات الكتب وتوصيات مبنية على شخصية الزائر.</span>
+          </p>
+          <ul class="points">
+            <li><span class="en">Offline-first app with delta sync to the backend</span><span class="ar">يعمل دون اتصال أولًا، مع مزامنة تفاضلية مع الخادم</span></li>
+            <li><span class="en">LLM-powered agent that cleans and enriches book data</span><span class="ar">وكيل مدعوم بنماذج اللغة الكبيرة ينقّح بيانات الكتب ويُثريها</span></li>
+            <li><span class="en">Persona-based recommendations for books and programmes</span><span class="ar">توصيات بالكتب والبرامج مبنية على شخصية الزائر</span></li>
+            <li><span class="en">Contributed to generative avatars and AI-assisted story co-writing</span><span class="ar">مساهمة في الصور الرمزية المولَّدة وتأليف القصص بمساعدة الذكاء الاصطناعي</span></li>
+          </ul>
+          <ul class="links">
+            <li><a href="https://apps.apple.com/us/app/ad-international-book-fair/id6791166718" target="_blank" rel="noopener">App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=ae.dctabudhabi.storyworld" target="_blank" rel="noopener">Google Play</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <ul class="list">
+        <li class="row" data-anchor>
+          <div class="who">
+            <img class="app-icon" src="assets/icons/seniva.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <h3>Seniva</h3>
+            <p class="kind"><span class="en">Education, freelance</span><span class="ar">تعليم، عمل حر</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Tutoring platform for the UAE and Qatar with live 1:1 video lessons, booking, chat and parent accounts. Fully bilingual in Arabic and English.</span>
+              <span class="ar">منصة دروس خصوصية في الإمارات وقطر، فيها حصص فيديو مباشرة فردية، وحجز، ومحادثة، وحسابات لأولياء الأمور. ثنائية اللغة بالكامل بالعربية والإنجليزية.</span>
+            </p>
+            <p class="tech"><span class="en">Live 1:1 video, booking, Arabic and English with RTL</span><span class="ar">فيديو مباشر فردي، حجز، عربي وإنجليزي مع دعم RTL</span></p>
+            <ul class="links">
+              <li><a href="https://apps.apple.com/us/app/seniva/id6787379606" target="_blank" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.seniva.edu" target="_blank" rel="noopener">Google Play</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <img class="app-icon" src="assets/icons/packo.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <h3>Packo &amp; Packo Partner</h3>
+            <p class="kind"><span class="en">Marketplace, freelance</span><span class="ar">منصة عروض، عمل حر</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Deals platform for local stores: a customer app for discovering offers and a vendor app for publishing deals and tracking voucher redemptions.</span>
+              <span class="ar">منصة عروض للمتاجر المحلية: تطبيق للعملاء لاكتشاف العروض، وتطبيق للتجّار لنشرها ومتابعة استخدام القسائم.</span>
+            </p>
+            <p class="tech"><span class="en">Two-sided marketplace, voucher redemption</span><span class="ar">منصة بطرفين، استرداد القسائم</span></p>
+            <ul class="links">
+              <li><a href="https://apps.apple.com/us/app/packo/id6751820067" target="_blank" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.packo.customer" target="_blank" rel="noopener">Google Play</a></li>
+              <li><a href="https://apps.apple.com/app/id6751423944" target="_blank" rel="noopener"><span class="en">Partner app</span><span class="ar">تطبيق الشركاء</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <img class="app-icon" src="assets/icons/officeworld.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <h3>Office World</h3>
+            <p class="kind"><span class="en">E-commerce, freelance</span><span class="ar">تجارة إلكترونية، عمل حر</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Shopping app for office supplies and stationery, with a product catalog, search and filters, and OTP phone sign-in.</span>
+              <span class="ar">تطبيق تسوّق للقرطاسية ولوازم المكاتب، يضم كتالوج منتجات وبحثًا وفلاتر، وتسجيل دخول برقم الهاتف ورمز تحقق.</span>
+            </p>
+            <p class="tech"><span class="en">Product catalog, search and filters, OTP sign-in</span><span class="ar">كتالوج منتجات، بحث وفلاتر، تسجيل دخول برمز OTP</span></p>
+            <ul class="links">
+              <li><a href="https://apps.apple.com/us/app/office-world-app/id6756980196" target="_blank" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.office.world" target="_blank" rel="noopener">Google Play</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <img class="app-icon" src="assets/icons/unit360.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <h3>Unit360</h3>
+            <p class="kind"><span class="en">Property, freelance</span><span class="ar">عقارات، عمل حر</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Tenant app for viewing and paying contracts, creating maintenance tickets and messaging property staff.</span>
+              <span class="ar">تطبيق للمستأجرين لعرض العقود ودفعها، وفتح طلبات الصيانة، ومراسلة فريق إدارة العقار.</span>
+            </p>
+            <p class="tech"><span class="en">Stripe payments, maintenance tickets, messaging</span><span class="ar">مدفوعات Stripe، طلبات صيانة، مراسلة</span></p>
+            <ul class="links">
+              <li><a href="https://apps.apple.com/us/app/unit360/id6743861759" target="_blank" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.webased.unit360" target="_blank" rel="noopener">Google Play</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <img class="app-icon" src="assets/icons/sheikh.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <h3>Sheikh App</h3>
+            <p class="kind"><span class="en">Media library, freelance</span><span class="ar">مكتبة وسائط، عمل حر</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Library of lectures, talks and books, organized in series, with bookmarks and encrypted offline downloads.</span>
+              <span class="ar">مكتبة محاضرات وكلمات وكتب مرتبة في سلاسل، مع إشارات مرجعية وتنزيلات مشفّرة للاستخدام دون اتصال.</span>
+            </p>
+            <p class="tech"><span class="en">Audio library, bookmarks, encrypted offline downloads</span><span class="ar">مكتبة صوتية، إشارات مرجعية، تنزيلات مشفّرة</span></p>
+            <ul class="links">
+              <li><a href="https://play.google.com/store/apps/details?id=com.sh.fahham" target="_blank" rel="noopener">Google Play</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <span class="app-icon ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span>
+            <h3><span class="en">Damascus International Book Fair</span><span class="ar">معرض دمشق الدولي للكتاب</span></h3>
+            <p class="kind"><span class="en">Events, Lenador Systems</span><span class="ar">فعاليات، Lenador Systems</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Visitor guide to the fair's books, publishers and sessions, used by thousands of visitors during the event.</span>
+              <span class="ar">دليل الزوار إلى كتب المعرض ودور النشر والجلسات، استخدمه آلاف الزوار خلال المعرض.</span>
+            </p>
+            <p class="tech"><span class="en">Event guide for books, publishers and sessions</span><span class="ar">دليل فعاليات للكتب ودور النشر والجلسات</span></p>
+            <p class="status"><span class="en">The event has ended and the app is no longer listed.</span><span class="ar">انتهى المعرض، ولم يعد التطبيق متاحًا في المتاجر.</span></p>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <img class="app-icon" src="assets/icons/ess.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <h3>E.S.S</h3>
+            <p class="kind"><span class="en">ERP and HR, AI-Gate</span><span class="ar">موارد بشرية وERP، AI-Gate</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Employee self-service app connected to an ERP system: check-ins, leave requests and expense claims.</span>
+              <span class="ar">تطبيق خدمة ذاتية للموظفين متصل بنظام ERP: تسجيل الحضور، وطلبات الإجازة، ومطالبات المصاريف.</span>
+            </p>
+            <p class="tech"><span class="en">ERP integration, attendance, leave and expenses</span><span class="ar">تكامل مع ERP، الحضور والإجازات والمصاريف</span></p>
+            <ul class="links">
+              <li><a href="https://apps.apple.com/us/app/e-s-s-mobile/id6475643908" target="_blank" rel="noopener">App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.aigate.erp_mobile_hr" target="_blank" rel="noopener">Google Play</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <img class="app-icon" src="assets/icons/izone.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+            <h3>iZone Ticketing</h3>
+            <p class="kind"><span class="en">SaaS, iZone and AI-Gate</span><span class="ar">برمجيات كخدمة، iZone وAI-Gate</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Client and staff apps for a SaaS ticketing system used by multiple companies, with offline caching, push notifications and maps.</span>
+              <span class="ar">تطبيقان للعملاء والموظفين لنظام تذاكر سحابي تستخدمه عدة شركات، مع تخزين مؤقت دون اتصال وإشعارات فورية وخرائط.</span>
+            </p>
+            <p class="tech"><span class="en">SaaS for multiple companies, offline caching, push notifications, maps</span><span class="ar">نظام سحابي لعدة شركات، تخزين دون اتصال، إشعارات فورية، خرائط</span></p>
+            <ul class="links">
+              <li><a href="https://apps.apple.com/us/app/izone-solutions/id1644071197" target="_blank" rel="noopener"><span class="en">Client app for iOS</span><span class="ar">تطبيق العملاء على iOS</span></a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.izone.ticketing_system_izon" target="_blank" rel="noopener"><span class="en">Client app for Android</span><span class="ar">تطبيق العملاء على Android</span></a></li>
+              <li><a href="https://apps.apple.com/us/app/izone-staff/id6474678279" target="_blank" rel="noopener"><span class="en">Staff app for iOS</span><span class="ar">تطبيق الموظفين على iOS</span></a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.izone.staff" target="_blank" rel="noopener"><span class="en">Staff app for Android</span><span class="ar">تطبيق الموظفين على Android</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div class="who">
+            <span class="app-icon ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
+            <h3><span class="en">E-learning Platform</span><span class="ar">منصة تعليم إلكتروني</span></h3>
+            <p class="kind"><span class="en">Education, AI-Gate</span><span class="ar">تعليم، AI-Gate</span></p>
+          </div>
+          <div>
+            <p class="desc">
+              <span class="en">Online learning app for courses and lessons, built and maintained for a client while at AI-Gate.</span>
+              <span class="ar">تطبيق تعلّم عبر الإنترنت للدورات والدروس، بنيتُه وتولّيتُ صيانته لأحد العملاء خلال عملي في AI-Gate.</span>
+            </p>
+            <p class="tech"><span class="en">Courses and lessons, built for a client</span><span class="ar">دورات ودروس، لصالح أحد العملاء</span></p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="more" data-anchor>
+        <span class="en">Plenty more lives off the stores: client projects and internal tools I'm happy to walk you through. <a href="#contact">Let's talk</a></span>
+        <span class="ar">والمزيد بعيدًا عن المتاجر: مشاريع لعملاء وأدوات داخلية يسعدني أن أعرّفك عليها. <a href="#contact">لنتحدّث</a></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="head" data-anchor>
+        <h2><span class="en">Where I've worked</span><span class="ar">الخبرة العملية</span></h2>
+        <p>
+          <span class="en">About four years of building and shipping software, from mobile apps to backend services and, more recently, AI features.</span>
+          <span class="ar">نحو أربع سنوات من بناء البرمجيات وإطلاقها، من تطبيقات الجوال إلى الخدمات الخلفية، ومؤخرًا ميزات الذكاء الاصطناعي.</span>
+        </p>
+      </div>
+      <ul class="list">
+        <li class="row" data-anchor>
+          <div>
+            <h3><span class="en">Mobile/AI Engineer</span><span class="ar">مهندس تطبيقات جوال وذكاء اصطناعي</span></h3>
+            <p class="kind">Lenador Systems</p>
+            <p class="when"><span class="now" aria-hidden="true"></span><span class="en">Jan 2026 – Present</span><span class="ar">يناير 2026 – حتى الآن</span><span class="dur" data-from="2026-01" data-to="now"><span class="en">1 yr</span><span class="ar">سنة</span></span></p>
+          </div>
+          <div>
+            <ul class="bul">
+              <li><span class="en">Built the Damascus International Book Fair visitor app and worked on the official Abu Dhabi International Book Fair app, making it offline-first with delta sync.</span><span class="ar">بنيتُ تطبيق زوّار معرض دمشق الدولي للكتاب، وعملتُ على التطبيق الرسمي لمعرض أبوظبي الدولي للكتاب وجعلتُه يعمل دون اتصال أولًا مع مزامنة تفاضلية.</span></li>
+              <li><span class="en">Developed an LLM-powered agent that validates and enriches book metadata, later deployed as an API for new books.</span><span class="ar">طوّرتُ وكيلًا مدعومًا بنماذج اللغة الكبيرة يتحقق من البيانات الوصفية للكتب ويُثريها، ونُشر لاحقًا كواجهة API للكتب الجديدة.</span></li>
+              <li><span class="en">Designed and built a persona-based recommendation system for books and programmes.</span><span class="ar">صمّمتُ وبنيتُ نظام توصيات بالكتب والبرامج قائمًا على شخصيات الزوار.</span></li>
+              <li><span class="en">Contributed to generative AI features: selfie-based avatars and StoryWorld, an AI-assisted story co-writing experience.</span><span class="ar">شاركتُ في ميزات الذكاء الاصطناعي التوليدي: صور رمزية مبنية على صور السيلفي، وStoryWorld، وهي تجربة لتأليف القصص بمشاركة الذكاء الاصطناعي.</span></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div>
+            <h3><span class="en">Mobile Application Developer</span><span class="ar">مطوّر تطبيقات جوال</span></h3>
+            <p class="kind">IXCoders</p>
+            <p class="when"><span class="en">Jun 2025 – Dec 2025</span><span class="ar">يونيو 2025 – ديسمبر 2025</span><span class="dur" data-from="2025-06" data-to="2025-12"><span class="en">7 mos</span><span class="ar">7 أشهر</span></span></p>
+          </div>
+          <div>
+            <ul class="bul">
+              <li><span class="en">Developed and maintained Flutter apps for multiple clients, working with project managers to plan features and define requirements.</span><span class="ar">طوّرتُ تطبيقات Flutter لعدة عملاء وتولّيتُ صيانتها، بالتعاون مع مديري المشاريع لتخطيط الميزات وتحديد المتطلبات.</span></li>
+              <li><span class="en">Structured projects around Clean Architecture and resolved state-management issues to improve responsiveness and stability.</span><span class="ar">نظّمتُ المشاريع وفق Clean Architecture، وعالجتُ مشكلات إدارة الحالة لتحسين سرعة الاستجابة والاستقرار.</span></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div>
+            <h3><span class="en">Software Team Leader</span><span class="ar">قائد فريق برمجيات</span></h3>
+            <p class="kind">AI-Gate</p>
+            <p class="when"><span class="en">Jun 2023 – Jun 2025</span><span class="ar">يونيو 2023 – يونيو 2025</span><span class="dur" data-from="2023-06" data-to="2025-06"><span class="en">2 yrs 1 mo</span><span class="ar">سنتان وشهر</span></span></p>
+          </div>
+          <div>
+            <ul class="bul">
+              <li><span class="en">Led a software team of 5–10 people: planned tasks, reviewed code and managed releases.</span><span class="ar">قُدتُ فريق برمجيات من 5 إلى 10 أشخاص: خطّطتُ المهام، وراجعتُ الشيفرة، وأدرتُ الإصدارات.</span></li>
+              <li><span class="en">Continued developing and maintaining the SaaS ticketing system for multiple clients.</span><span class="ar">واصلتُ تطوير نظام التذاكر السحابي وصيانته لعدة عملاء.</span></li>
+            </ul>
+            <div class="earlier">
+              <h4><span class="en">Earlier at AI-Gate: Mobile Application Developer</span><span class="ar">قبل ذلك في AI-Gate: مطوّر تطبيقات جوال</span></h4>
+              <ul class="bul">
+                <li><span class="en">Built and shipped client apps including E.S.S and an e-learning platform.</span><span class="ar">بنيتُ تطبيقات للعملاء وأطلقتُها، منها E.S.S ومنصة تعليم إلكتروني.</span></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-anchor>
+          <div>
+            <h3><span class="en">Flutter Developer</span><span class="ar">مطوّر Flutter</span></h3>
+            <p class="kind">iZone Solutions</p>
+            <p class="when"><span class="en">Oct 2022 – Jun 2023</span><span class="ar">أكتوبر 2022 – يونيو 2023</span><span class="dur" data-from="2022-10" data-to="2023-06"><span class="en">9 mos</span><span class="ar">9 أشهر</span></span></p>
+          </div>
+          <div>
+            <ul class="bul">
+              <li><span class="en">Built the client and staff apps for a SaaS ticketing system, with offline caching, push notifications and maps.</span><span class="ar">بنيتُ تطبيقَي العملاء والموظفين لنظام تذاكر سحابي، مع تخزين مؤقت دون اتصال وإشعارات فورية وخرائط.</span></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="head" data-anchor>
+        <h2><span class="en">What I work with</span><span class="ar">المهارات والأدوات</span></h2>
+        <p>
+          <span class="en">From the app on your phone to the model behind it.</span>
+          <span class="ar">من التطبيق على هاتفك إلى النموذج الذي يعمل خلفه.</span>
+        </p>
+      </div>
+      <div class="skills" data-anchor>
+        <div>
+          <h3><span class="en">Mobile</span><span class="ar">تطبيقات الجوال</span></h3>
+          <ul>
+            <li><span class="en">Flutter and Dart</span><span class="ar">Flutter وDart</span></li>
+            <li><span class="en">Bloc, Riverpod</span><span class="ar">Bloc وRiverpod</span></li>
+            <li>Clean Architecture</li>
+            <li><span class="en">Offline-first and sync</span><span class="ar">العمل دون اتصال والمزامنة</span></li>
+            <li>Firebase</li>
+            <li><span class="en">App Store and Google Play</span><span class="ar">النشر على App Store وGoogle Play</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="en">AI</span><span class="ar">الذكاء الاصطناعي</span></h3>
+          <ul>
+            <li><span class="en">LLM agents</span><span class="ar">وكلاء نماذج اللغة الكبيرة</span></li>
+            <li><span class="en">Recommendation systems</span><span class="ar">أنظمة التوصية</span></li>
+            <li>RAG</li>
+            <li><span class="en">Prompt engineering</span><span class="ar">هندسة الأوامر</span></li>
+            <li><span class="en">Image generation</span><span class="ar">توليد الصور</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="en">Backend</span><span class="ar">الأنظمة الخلفية</span></h3>
+          <ul>
+            <li><span class="en">Python and FastAPI</span><span class="ar">Python وFastAPI</span></li>
+            <li><span class="en">Celery and Redis</span><span class="ar">Celery وRedis</span></li>
+            <li>PostgreSQL</li>
+            <li>MongoDB</li>
+            <li><span class="en">REST and WebSockets</span><span class="ar">REST وWebSockets</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="en">Tools</span><span class="ar">الأدوات</span></h3>
+          <ul>
+            <li>Docker</li>
+            <li>Azure</li>
+            <li>MinIO</li>
+            <li>Git</li>
+            <li><span class="en">AI-assisted development</span><span class="ar">التطوير بمساعدة الذكاء الاصطناعي</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="creds" data-anchor>
+        <div class="cred">
+          <h3><span class="en">Bachelor of Information Technology</span><span class="ar">بكالوريوس في الهندسة المعلوماتية</span></h3>
+          <p><span class="en">AI specialization, Damascus University, <span class="nowrap">2018–2023</span></span><span class="ar">اختصاص الذكاء الاصطناعي، جامعة دمشق، <span class="nowrap">2018–2023</span></span></p>
+        </div>
+        <p class="cert"><span class="en">Certificate: Retrieval Augmented Generation (RAG), DeepLearning.AI on Coursera, 2026</span><span class="ar">شهادة: Retrieval Augmented Generation (RAG) من DeepLearning.AI عبر Coursera، 2026</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" data-anchor>
+    <div class="wrap">
+      <h2><span class="en">Let's build something useful.</span><span class="ar">لنبنِ معًا شيئًا مفيدًا.</span></h2>
+      <p>
+        <span class="en">I'm always happy to talk about software, AI, or a product you're working on.</span>
+        <span class="ar">يسعدني دائمًا الحديث عن البرمجيات والذكاء الاصطناعي، أو عن منتج تعمل عليه.</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-solid" href="mailto:muhammadjazayerly@gmail.com"><span class="en">Email me</span><span class="ar">راسلني</span></a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/muhammad-aljazayerly" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span class="year">2026</span> <span class="en">Muhammad AlJazayerly</span><span class="ar">محمد الجزايرلي</span></span>
+    <a href="#main"><span class="en">Back to top</span><span class="ar">العودة إلى الأعلى</span></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var TITLES = {
+    en: 'Muhammad AlJazayerly, software engineer',
+    ar: 'محمد الجزايرلي، مهندس برمجيات'
+  };
+  var THEME_LABELS = {
+    en: { dark: 'Switch to light mode', light: 'Switch to dark mode' },
+    ar: { dark: 'التبديل إلى الوضع الفاتح', light: 'التبديل إلى الوضع الداكن' }
+  };
+  var THEME_COLORS = { dark: '#1B1D21', light: '#FFFFFF' };
+  // Blocks that glide to their mirrored place during the flip.
+  // Button pairs travel as one group, so the two buttons never cross each other mid-flip.
+  // Full-width surfaces (header, cards, rows, the contact band) don't move, so they stay in the page snapshot.
+  var VT = '.brand, .nav a, .theme, .lang, .edge, .name, .lead, .actions, .head > *, .featured > div > *, ' +
+           '.row > div > *, .more, .skills > div, .cred, .cert, .contact h2, .contact p, .foot .wrap > *';
+  var SURFACES = '.theme';
+  var storeLinks = [].slice.call(document.querySelectorAll('.links a'));
+  var themeBtn = document.querySelector('.theme');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var delays = document.createElement('style');
+  document.head.appendChild(delays);
+  var top = document.querySelector('.top');
+  var buttons = [].slice.call(document.querySelectorAll('[data-set-lang]'));
+  var external = [].slice.call(document.querySelectorAll('a[target="_blank"]'));
+  var labelled = [].slice.call(document.querySelectorAll('[data-label-en]'));
+  var named = [];
+
+  function sync() {
+    var l = root.lang;
+    document.title = TITLES[l];
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
+    external.forEach(function (a) { a.setAttribute('aria-describedby', 'nt-' + l); });
+    labelled.forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-label-' + l)); });
+    var t = root.getAttribute('data-theme');
+    themeBtn.setAttribute('aria-label', THEME_LABELS[l][t]);
+    themeMeta.setAttribute('content', THEME_COLORS[t]);
+    document.querySelectorAll('[data-alt-en]').forEach(function (img) { img.alt = img.getAttribute('data-alt-' + l); });
+    // Store links read as "Seniva, App Store" to screen readers, not fifteen bare "App Store"s.
+    storeLinks.forEach(function (a) {
+      var h = a.closest('.row, .featured').querySelector('h3');
+      var name = (h.querySelector('.' + l) || h).textContent.trim();
+      var label = (a.querySelector('.' + l) || a).textContent.trim();
+      a.setAttribute('aria-label', name + ', ' + label);
+    });
+  }
+
+  function apply(l) {
+    root.lang = l;
+    root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    // Keep the address shareable: ?lang=ar opens the Arabic page directly.
+    try {
+      var u = new URL(location.href);
+      if (l === 'ar') u.searchParams.set('lang', 'ar'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    } catch (e) {}
+    sync();
+  }
+
+  // Keep the reader on the same block when the text length changes between languages.
+  function anchor() {
+    if (window.scrollY < 4) return null;
+    var h = top.getBoundingClientRect().height;
+    var els = document.querySelectorAll('[data-anchor]');
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.bottom > h + 8) return { el: els[i], top: r.top };
+    }
+    return null;
+  }
+  function restore(a) {
+    if (!a) return;
+    var d = a.el.getBoundingClientRect().top - a.top;
+    if (Math.abs(d) > 1) window.scrollTo({ top: window.scrollY + d, behavior: 'instant' });
+  }
+
+  function clearNames() {
+    named.forEach(function (el) { el.style.viewTransitionName = ''; });
+    named = [];
+    delays.textContent = '';
+  }
+  // Name every block on screen and give it a delay by its height on the page: the flip runs top to bottom.
+  function nameVisible() {
+    clearNames();
+    var vh = window.innerHeight, n = 0, css = '';
+    var hb = top.getBoundingClientRect().bottom;
+    document.querySelectorAll(VT).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      // Blocks tucked under the sticky header swap in place, so nothing slides over the header.
+      var under = !top.contains(el) && r.top < hb;
+      if (r.width && r.height && !under && r.top < vh + 40) {
+        var isLang = el.classList.contains('lang');
+        var name = isLang ? 'vt-lang' : 'vt' + (n++);
+        var d = Math.round(Math.max(0, Math.min(1, r.top / vh)) * 60);
+        el.style.viewTransitionName = name;
+        named.push(el);
+        css += '::view-transition-group(' + name + '){animation-delay:' + d + 'ms}';
+        if (isLang) return;
+        if (el.matches(SURFACES)) {
+          // Surfaces (header, cards, rules, the contact block) keep a solid even crossfade so they never blink out.
+          css += '::view-transition-old(' + name + '){animation:vt-out .3s linear ' + d + 'ms both}' +
+                 '::view-transition-new(' + name + '){animation:vt-in .3s linear ' + d + 'ms both}';
+        } else {
+          // Old text is already gone (no delay); new text lands over the last stretch of this block's trip.
+          css += '::view-transition-new(' + name + '){animation-delay:' + (d + 220) + 'ms}';
+        }
+      }
+    });
+    delays.textContent = css;
+  }
+
+  function markLoaded() { root.classList.add('loaded'); }
+  setTimeout(markLoaded, 1500);
+
+  function setLang(l) {
+    if (l === root.lang) return;
+    markLoaded();
+    var a = anchor();
+    var swap = function () { apply(l); restore(a); };
+    if (!document.startViewTransition || reduce.matches || document.visibilityState !== 'visible') { swap(); return; }
+    nameVisible();
+    var t = document.startViewTransition(swap);
+    t.finished.then(clearNames, clearNames);
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+  });
+
+  function setTheme(t) {
+    var swap = function () {
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch (e) {}
+      sync();
+    };
+    if (!document.startViewTransition || reduce.matches || document.visibilityState !== 'visible') { swap(); return; }
+    // The new theme grows out of the button, as a circle big enough to cover the farthest corner.
+    var r = themeBtn.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty('--tx', x + 'px');
+    root.style.setProperty('--ty', y + 'px');
+    root.style.setProperty('--tr', Math.ceil(far) + 'px');
+    clearNames();
+    root.classList.add('theme-vt');
+    var done = function () { root.classList.remove('theme-vt'); };
+    document.startViewTransition(swap).finished.then(done, done);
+  }
+  themeBtn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // On phones the header slides away while reading down and comes back on any scroll up.
+  var small = window.matchMedia('(max-width: 800px)');
+  var lastY = window.scrollY;
+  var onScroll = function () {
+    var y = window.scrollY;
+    top.classList.toggle('scrolled', y > 8);
+    if (small.matches && !top.contains(document.activeElement)) {
+      if (y > lastY + 4 && y > 160) top.classList.add('away');
+      else if (y < lastY - 4 || y <= 160) top.classList.remove('away');
+    } else {
+      top.classList.remove('away');
+    }
+    lastY = y;
+  };
+  top.addEventListener('focusin', function () { top.classList.remove('away'); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var y = String(new Date().getFullYear());
+  document.querySelectorAll('.year').forEach(function (el) { el.textContent = y; });
+
+  // Role durations, counted like LinkedIn (start and end months both included), so the current role keeps growing.
+  function enDur(yr, mo) {
+    var p = [];
+    if (yr) p.push(yr + (yr === 1 ? ' yr' : ' yrs'));
+    if (mo) p.push(mo + (mo === 1 ? ' mo' : ' mos'));
+    return p.join(' ');
+  }
+  function arCount(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    return n + ' ' + (n <= 10 ? few : many);
+  }
+  function arDur(yr, mo) {
+    var p = [];
+    if (yr) p.push(arCount(yr, 'سنة', 'سنتان', 'سنوات', 'سنة'));
+    if (mo) p.push(arCount(mo, 'شهر', 'شهران', 'أشهر', 'شهرًا'));
+    return p.join(' و');
+  }
+  var today = new Date();
+  document.querySelectorAll('.dur').forEach(function (el) {
+    var a = el.getAttribute('data-from').split('-').map(Number);
+    var to = el.getAttribute('data-to');
+    var b = to === 'now' ? [today.getFullYear(), today.getMonth() + 1] : to.split('-').map(Number);
+    var months = (b[0] * 12 + b[1]) - (a[0] * 12 + a[1]) + 1;
+    var yr = Math.floor(months / 12), mo = months % 12;
+    el.querySelector('.en').textContent = enDur(yr, mo);
+    el.querySelector('.ar').textContent = arDur(yr, mo);
+  });
+
+  sync();
+})();
+</script>
+</body>
+</html>
